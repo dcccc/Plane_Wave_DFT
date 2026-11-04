@@ -3,7 +3,7 @@ import scipy
 from scipy import linalg
 from scipy import special
 from wavefunction_density import *
-
+from rvv10 import rvv10_nl
 try:
     import pylibxc
     libxc_installed = True
@@ -20,7 +20,7 @@ def get_phi(psi_g, op_coul, vol):
     phi_ia = np.zeros([len(psi_r), len(psi_r)] + grid, dtype=np.complex128)
     for i in range(len(psi_r)):
         for a in range(len(psi_r)):
-            phi_ia[i, a] = np.fft.ifftn(np.fft.fftn(np.conj(psi_r[i])*psi_r[a])*op_coul/16**3)
+            phi_ia[i, a] = np.fft.ifftn(np.fft.fftn(np.conj(psi_r[i])*psi_r[a])*op_coul/vol)
     
     # phi_ia = phi_ia
     return(phi_ia)
@@ -33,7 +33,7 @@ def cal_op_hf(psi_g_3d, phi_ia, op_coul, volume, if_update_phi = True):
     grid = op_coul.shape
 
     if if_update_phi:
-        phi_ia = get_phi(psi_g_3d, op_coul)
+        phi_ia = get_phi(psi_g_3d, op_coul, volume)
         for n in range(psi_num):
             tmp_v = 0.+ 0.j
             for m in range(psi_num):
@@ -89,7 +89,8 @@ def cal_V_tau(vtau, psi_g_3d, g1_vector):
 
 
 
-def cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = [], exx_alpha=0.0):
+def cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = [], exx_alpha=0.0,
+             rvv10_para = [0,0] ):
     "计算xalpha势"
     rho_r, rho_grad_r, kden, rho_lapl = rho_value
 
@@ -119,7 +120,12 @@ def cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = []
         if is_need_lap:
             inp["lapl"] = np.ascontiguousarray(rho_lapl.reshape((-1,)))
 
-        for xc in libxc:   
+        for xc in libxc:
+            # if tau is needed, set the tau threshold to 1.0e-12, which is the default value in 
+            # quantum espresso
+            if xc.get_flags() & pylibxc.flags.XC_FLAGS_NEEDS_TAU:
+                xc.set_tau_threshold(1.0E-12)
+
             res = xc.compute(inp, do_exc=False, do_vxc=True)
             V_xc += res['vrho'].reshape(shape)
 
@@ -143,7 +149,16 @@ def cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = []
         alpha = 2. / 3.
         V_xc = -1.* (3./2.* alpha) * np.cbrt(3. / np.pi * rho_r) / 2.
 
-    return(V_xc, vtau)
+    b_value, c_value = rvv10_para
+    # print(rvv10_para)
+    E_rvv10 = 0.0
+    if b_value > 0 and c_value>0:
+        E_rvv10, V_rvv10= rvv10_nl(rho_r, rho_grad_r, g1_vector, vol, is_potential=True, 
+                                   b_value=b_value, c_value=c_value)
+        V_xc += V_rvv10
+
+
+    return((V_xc, vtau), E_rvv10)
 
 # 计算动能势
 
@@ -204,8 +219,9 @@ def op_V_loc(psi_g_3d, V_loc_r):
     return(op_V_loc_g)
 
 
-def op_H(V_loc_r, V_xc_all, psi_g_3d, rho_r, beta_nl, g2_vector, g1_vector, op_coul, 
-         grid_point, ps_list, atom_symbol, vol, state_occupy_list, phi_ia, exx_alpha=0.0, if_update_phi = False):
+def op_H(V_loc_r, V_xc_all, psi_g_3d, rho_r, beta_nl, g2_vector, g1_vector, op_coul, op_coul_lr,
+         grid_point, ps_list, atom_symbol, vol, state_occupy_list, phi_ia, phi_ia_lr, exx_alpha=0.0, 
+         exx_lr=0., if_update_phi = False):
      
     V_loc_r0 = cal_hamiltionian(V_loc_r, psi_g_3d, rho_r, grid_point, g2_vector, g1_vector, vol, state_occupy_list)
     V_ps_nloc  = cal_V_ps_nloc(beta_nl, psi_g_3d, ps_list, atom_symbol, grid_point)
@@ -218,9 +234,12 @@ def op_H(V_loc_r, V_xc_all, psi_g_3d, rho_r, beta_nl, g2_vector, g1_vector, op_c
         V_xc_r, vtau_r =  V_xc_all
 
     # 计算exact exchange算符
-    op_hf = 0.0
+    op_hf    = 0.0
+    op_hf_lr = 0.0
     if exx_alpha > 0.0:
         op_hf = cal_op_hf(psi_g_3d, phi_ia, op_coul, vol, if_update_phi=if_update_phi)
+        if exx_lr != 0.:
+            op_hf_lr = cal_op_hf(psi_g_3d, phi_ia_lr, op_coul_lr, vol, if_update_phi=if_update_phi)
     
 
     # 计算metagga中的动能算符
@@ -232,7 +251,7 @@ def op_H(V_loc_r, V_xc_all, psi_g_3d, rho_r, beta_nl, g2_vector, g1_vector, op_c
     # 计算倒空间中的局域算符
     op_v_loc_g = op_V_loc(psi_g_3d, V_loc_r0 + V_xc_r) 
     
-    op_H_g = op_k_g + op_v_loc_g + V_ps_nloc  + op_hf  * exx_alpha + op_tau 
+    op_H_g = op_k_g + op_v_loc_g + V_ps_nloc  + op_hf  * exx_alpha + op_hf_lr  * exx_lr + op_tau 
 
     return(op_H_g)
     

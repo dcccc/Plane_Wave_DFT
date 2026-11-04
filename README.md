@@ -31,7 +31,7 @@ The first line of input text is the wavefunction cutoff energy parameter, the de
 
 The second line is the number of states you want to calculate. if the parameter is 0, not set, or the value is smaller than the half of the total electron number, an integer of no smaller than half of the total electrons number will be used.
 
-The 3rd line is the functional names in libxc[2] used in the calculation. If not set or pylibxc not installed, the default xalpha[3] will be used. At present, LDA, GGA, MGGA, hybrid functional and range-seperated hybrid functional are supported. You can refer to the input files in example directory for different functionals. 
+The 3rd line is the functional names in libxc[2] or rvv10[3] nonlocal functional used in the calculation. If not set or pylibxc not installed, the default xalpha[4] will be used. At present, LDA, GGA, MGGA, hybrid functional and range-seperated hybrid functional are supported. You can refer to the input files in example directory for different functionals. 
 
 5th to 7th line is the box lattice parameter, and unit is Bohr
 
@@ -53,7 +53,7 @@ Then the output text will be printed on the screen.
 
 Total energy of CH4 example calculation is -6.16333698 Hartree, which is same to the result by cp2k. The ch4 input file for cp2k is also included in the example directory. Some other calculations results by quantum espresso is also provided for comparison.
 
-In the calculation of ch4 example, we use the defualt simplest xalpha[3] functional, and the pseudopotential is HGH norm-conserving potential[4]
+In the calculation of ch4 example, we use the defualt simplest xalpha[4] functional, and the pseudopotential is HGH norm-conserving potential[5]
 
 
 ## Possible Bugs
@@ -76,6 +76,8 @@ In the calculation of ch4 example, we use the defualt simplest xalpha[3] functio
 
 [2]  https://gitlab.com/libxc/libxc
 
-[3]  J. C. Slater, Phys. Rev. 81, 385 (1951) 
+[3]  PHYSICAL REVIEW B 87, 041108(R) (2013)
 
-[4]  https://github.com/juerghutter/GTH, and the converted verison for quantum espresso is from https://pseudopotentials.quantum-espresso.org/legacy_tables/hartwigesen-goedecker-hutter-pp
+[4]  J. C. Slater, Phys. Rev. 81, 385 (1951) 
+
+[5]  https://github.com/juerghutter/GTH, and the converted verison for quantum espresso is from https://pseudopotentials.quantum-espresso.org/legacy_tables/hartwigesen-goedecker-hutter-pp

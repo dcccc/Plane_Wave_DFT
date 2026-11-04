@@ -9,7 +9,7 @@ from cal_E import *
 import sys
 from gvector import *
 from hamiltionian import *
-
+import time
 # pulay mixing
 
 def pulay_mix(rho_list, r_list, beta = 0.2 ): 
@@ -97,7 +97,7 @@ def broyden_mix( deltain, deltaout_, iter, df, dv,  n_iter=5, alphamix=0.2):
     return(deltaout)
 
 def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc, 
-          is_hf=False, is_hybrid=False, exx_alpha=0.0):
+          is_hf=False, is_hybrid=False, exx_alpha=0.0, exx_lr=0.,rvv10_para = [0, 0]):
 
     state_occupy_list = input.state_occupy_list
     grid_point    = input.grid_point
@@ -117,6 +117,7 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
     n_gxw          = g_vector.n_gxw
     g_vector_mask  = g_vector.g_vector_mask
     op_coul        = g_vector.op_coul
+    op_coul_lr     = g_vector.op_coul_lr
 
     n_state_all = len(state_occupy_list)
     n_point = np.prod(grid_point)
@@ -126,6 +127,7 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
     is_need_lap = np.sum([xc.get_flags() & pylibxc.flags.XC_FLAGS_NEEDS_LAPLACIAN  for xc in libxc]) > 0 
     is_gga  = np.sum([xc.get_family() & pylibxc.flags.XC_FAMILY_GGA  for xc in libxc])  
     is_gga += np.sum([xc.get_family() & pylibxc.flags.XC_FAMILY_HYB_GGA for xc in libxc]) 
+    is_rvv10 = np.sum(rvv10_para) > 0.
     is_gga = is_gga > 0
     # print("is_gga:", is_gga, " is_need_lap:", is_need_lap, " is_need_tau:", is_need_tau, " is_hybrid:", is_hybrid)
     # print("scf exx_alpha:", exx_alpha)
@@ -134,24 +136,28 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
     kden       = 0.0
     rho_lap_r  = 0.0
     phi_ia     = None
+    phi_ia_lr  = None
 
-    if is_gga or is_need_lap or is_need_tau:
+    if is_gga or is_need_lap or is_need_tau or is_rvv10:
         rho_grad_r = cal_rhoe_grad(rho_r_all, g1_vector)
     if is_need_lap:
         rho_lap_r = cal_lapl(rho_r_all, g2_vector)
     if is_need_tau:
         kden = cal_knetic_density(psi_g, g1_vector, vol, state_occupy_list)
     if is_hf or is_hybrid:    
-        phi_ia = get_phi(psi_g, op_coul, vol) *  np.prod(grid_point)**2
+        phi_ia    = get_phi(psi_g, op_coul, vol)    *  np.prod(grid_point)**2
+        if exx_lr != 0.:
+            phi_ia_lr = get_phi(psi_g, op_coul_lr, vol) *  np.prod(grid_point)**2
 
     rho_value = [rho_r_all, rho_grad_r, kden, rho_lap_r]
     # eval0, psi_g_1d = diag_davidson(V_loc_r, psi_g, rho_value, beta_nl, g2_vector, g1_vector, op_coul, \
     #               grid_point, gx_vector_mask, n_state_all, ps_list, atom_symbol, 
     #               vol, state_occupy_list, libxc, phi_ia, exx_alpha=exx_alpha)
-
-    eval0, psi_g_1d =  diag_cg(V_loc_r, psi_g, rho_value, beta_nl, g2_vector, g1_vector, op_coul, \
+    rvv10_para_0 = [0.,0.]
+    rvv10_txt    = ""
+    eval0, psi_g_1d =  diag_cg(V_loc_r, psi_g, rho_value, beta_nl, g2_vector, g1_vector, op_coul, op_coul_lr,\
                   grid_point, gx_vector_mask, n_state_all, ps_list, atom_symbol, vol, state_occupy_list, \
-                  libxc, phi_ia,exx_alpha=exx_alpha)
+                  libxc, phi_ia, phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr,rvv10_para=rvv10_para_0)
 
     # exit()
     is_converged = False
@@ -168,28 +174,30 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
     rho_new = cal_rhoe(psi_g_3d,  vol, state_occupy_list, grid_point)
 
     
-    E_pw = cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc=libxc, exx_alpha=exx_alpha)
+    E_pw = cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc=libxc,
+                       exx_alpha=exx_alpha, rvv10_para=rvv10_para_0)
     
     # rho_list = [rho_new.reshape((-1,)).copy() ]
     # r_list   = [rho_new.reshape((-1,)) -rho_r_all.reshape((-1,)) ]
 
-    
+    mix_ratio=0.2 
     N_electron = np.sum(atom_charge)
-    dEtot = 1.0
     deval = 1.0
-
-    for ii in range(80):
-    
-
+    dE_total = 1.0
+    for ii in range(200):
 
         # eval1, psi_g_1d = diag_davidson(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul, grid_point,\
         #                                 gx_vector_mask, n_state_all, ps_list, atom_symbol, 
         #                                 vol, state_occupy_list, libxc, phi_ia, exx_alpha=exx_alpha)
 
-
-        eval1, psi_g_1d =  diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul, \
-                  grid_point, gx_vector_mask, n_state_all, ps_list, atom_symbol, vol, state_occupy_list, libxc, phi_ia, 
-                  exx_alpha=exx_alpha)
+        if np.abs(dE_total) < 0.001 and ii > 3:
+            rvv10_para_ = rvv10_para
+            rvv10_para_0 = rvv10_para
+        else:
+            rvv10_para_ = rvv10_para_0
+        eval1, psi_g_1d =  diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul,  op_coul_lr,\
+                  grid_point, gx_vector_mask, n_state_all, ps_list, atom_symbol, vol, state_occupy_list, 
+                  libxc, phi_ia, phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr,rvv10_para=rvv10_para_)
 
         psi_g_1d = orth1(psi_g_1d)
         psi_g_3d = []
@@ -202,7 +210,7 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
         rho_new1 = cal_rhoe(psi_g_3d,  vol, state_occupy_list, grid_point)
         
         
-        if is_gga:
+        if is_gga or is_need_lap or is_need_tau or is_rvv10:
             rho_grad_r = cal_rhoe_grad(rho_new, g1_vector)
         if is_need_lap:
             rho_lap_r = cal_lapl(rho_new, g2_vector)
@@ -210,6 +218,8 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
             kden = cal_knetic_density(psi_g_3d, g1_vector, vol, state_occupy_list) 
         if is_hf or is_hybrid:
             phi_ia = get_phi(psi_g_3d, op_coul, vol) *  np.prod(grid_point)**2
+            if exx_lr != 0. :
+                phi_ia_lr = get_phi(psi_g_3d, op_coul_lr, vol) *  np.prod(grid_point)**2
 
         deval = np.mean(np.abs(eval1 - eval0))  
         eval0 = eval1
@@ -217,13 +227,19 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
         # calculate total band energy
         
         rho_value = [rho_new, rho_grad_r, kden, rho_lap_r]
-        E_pw_new = cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, exx_alpha=exx_alpha)
+        E_pw_new = cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, 
+                               exx_alpha=exx_alpha, rvv10_para=rvv10_para_0)
 
-        V_xc_all = cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = libxc)
+        time0 = time.time()
+        V_xc_all,E_rvv10 = cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = libxc,
+                             rvv10_para = rvv10_para_)
+
+        E_pw_new[-1]=E_rvv10
         rho_r_all = cal_rhoe(psi_g_3d, vol, state_occupy_list, grid_point)  
-        H_psi = op_H(V_loc_r, V_xc_all, psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, op_coul, 
+        H_psi = op_H(V_loc_r, V_xc_all, psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, 
+              op_coul,  op_coul_lr,
               grid_point, ps_list, atom_symbol, 
-              vol, state_occupy_list, phi_ia, exx_alpha=exx_alpha)
+              vol, state_occupy_list, phi_ia,  phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr)
 
 
         H_psi_1d = np.array([i[gx_vector_mask] for i in H_psi])
@@ -249,21 +265,25 @@ def scf(V_loc_r, psi_g, rho_r_all, beta_nl, g_vector, input, libxc,
         #     rho_new = rho_new.reshape(grid_point)
         # elif ii< 10 :       
 
+        # if np.sum(rvv10_para_0)>0:
+        #     mix_ratio = 0.1
+
         # simple mixing     
-        rho_new = rho_new * 0.8 + rho_new1 * 0.2
+        rho_new = rho_new * (1-mix_ratio) + rho_new1 * mix_ratio
         rho_new = rho_new / np.sum(rho_new) * np.sum(state_occupy_list)*2 / vol * np.prod(grid_point) 
 
         d_rho  = np.sum(np.abs((rho_new - rho_new1)))
 
-
+        if np.sum(rvv10_para_) > 0:
+            rvv10_txt = " with rvv10"
         
-        print("scf:% 3d  Etot=% 9.8f  dEtot=% 9.8f   deval=% 9.8f     drho=% 7.5f" \
-              %(ii+1, E_total, dE_total, deval, d_rho) )        
+        print("scf:% 3d  Etot=% 9.8f  dEtot=% 9.8f   deval=% 9.8f     drho=% 7.5f   %s" \
+              %(ii+1, E_total, dE_total, deval, d_rho, rvv10_txt) )        
         # print("eval:", np.around(eval1, decimals=6))
         if dE_total < 0.0000001 and deval< 0.0000001 and d_rho < 0.001:
             is_converged = True
             break    
-
+        # print(rvv10_para_)
 
     return(eval1, psi_g_3d, rho_new, E_pw_new , is_converged)
 	

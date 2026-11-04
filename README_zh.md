@@ -32,7 +32,7 @@ H      0.4140015244     0.6047569793      0.5961894333
 
 第二行设定需要计算的态或者轨道的数量，设为0或者没有这一行的设定，以及设定数量小于价体系电子数的一半，则默认使用大于或者等于价电子数量一半的最小整数值
 
-第三行设定使用泛函名称设定使用的libxc中的泛函方法，未安装pylibxc[2]或者未设定该参数则默认使用xalpha泛函[3]. 目前支持LDA、GGA、MGGA，杂化泛函和范围分离杂化泛函。具体设置可以参考example文件夹中的输入文件
+第三行设定使用泛函名称设定使用的libxc中的泛函方法或者rvv10[2]非局域泛函，未安装pylibxc[3]或者未设定该参数则默认使用xalpha泛函[4]. 目前支持LDA、GGA、MGGA，杂化泛函和范围分离杂化泛函。具体设置可以参考example文件夹中的输入文件
 
 
 第五行到第七行设定晶格常数，单位为Bohr
@@ -52,12 +52,12 @@ python pwdft.py CH4.txt
 
 上面CH4示例代码计算的总能量为-6.16333698 Hartree，cp2k计算的结果为 -6.16333698 Hartree，两者一致。具体输入和结果文件如example文件夹中文件。quantum espresso计算示例也已经添加，可以作为参考对比
 
-计算使用的默认泛函仍旧是最简单的xalpha泛函[3]，赝势是模守恒赝势[4]
+计算使用的默认泛函仍旧是最简单的xalpha泛函[4]，赝势是模守恒赝势[5]
 
 
 ## 可能存在的问题
 
-1. 代码使用的是HGH模守恒赝势[3]，并且默认的截断能15.0 Hatree 较小，因此计算准确度不高
+1. 代码使用的是HGH模守恒赝势[5]，并且默认的截断能15.0 Hatree 较小，因此计算准确度不高
 
 2. 目前仅测试对比了少数几个结果的计算结果，也没有测试原子系数更大的元素体系，因此可能存在一些元素计算结果不对的情况
 
@@ -73,8 +73,10 @@ python pwdft.py CH4.txt
 
 [1]  https://github.com/f-fathurrahman/PWDFT.jl
 
-[2]  https://gitlab.com/libxc/libxc
+[2]  PHYSICAL REVIEW B 87, 041108(R) (2013)
 
-[3]  J. C. Slater, Phys. Rev. 81, 385 (1951) 
+[3]  https://gitlab.com/libxc/libxc
 
-[4]  https://github.com/juerghutter/GTH, and the converted verison for quantum espresso is from https://pseudopotentials.quantum-espresso.org/legacy_tables/hartwigesen-goedecker-hutter-pp
+[4]  J. C. Slater, Phys. Rev. 81, 385 (1951) 
+
+[5]  https://github.com/juerghutter/GTH, and the converted verison for quantum espresso is from https://pseudopotentials.quantum-espresso.org/legacy_tables/hartwigesen-goedecker-hutter-pp

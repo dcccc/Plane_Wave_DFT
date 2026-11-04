@@ -1,0 +1,187 @@
+
+
+       ---------------------------      
+       --                       --      
+       --     Plane Wave DFT    --      
+       --       by  dcccc       --      
+       --        2021.9.9       --      
+       --                       --      
+       ---------------------------      
+
+
+
+
+Read input file
+State number not set!
+Use occupied state number!
+
+
+
+Realspace Lattice Vector ( Bohr )
+       16.000000       0.000000       0.000000
+        0.000000      16.000000       0.000000
+        0.000000       0.000000      16.000000
+
+
+Reciprocal Lattice Vectors ( Bohr^-1 )
+        0.392699       0.000000       0.000000
+        0.000000       0.392699       0.000000
+        0.000000       0.000000       0.392699
+
+
+Structure Atom Number: 5
+
+
+Atom Coordinate and Valence Electron Number:
+      atom           x               y               z         valence electron num
+       C        7.312017        8.101006        8.396370              4
+       H        9.375976        8.101025        8.396370              1
+       H        6.624043        6.323889        9.189129              1
+       H        6.624043        8.303037        6.460969              1
+       H        6.624024        9.676112        9.539031              1
+
+
+Total Valence Electron Num           : 8 
+Number of occpuied state             : 4 
+Number of empty state                : 0 
+
+
+Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
+Eelectron Density Cutoff Energy      :  60.00 ( Hartree )
+Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
+Reciprocal Grid Point Number         :   60    60    60
+Wavefunction Point number            :   11363            
+Reciprocal Point number              :   91047             
+
+
+XC functional                        :
+Functional ID: 428
+Functional Name: hyb_gga_xc_hse06
+Attributes:
+    Name: HSE06
+    Kind: 2
+  Family: 32
+Citations:
+   J. Heyd, G. E. Scuseria, and M. Ernzerhof.,  J. Chem. Phys. 118, 8207 (2003)
+   J. Heyd, G. E. Scuseria, and M. Ernzerhof.,  J. Chem. Phys. 124, 219906 (2006)
+   A. V. Krukau, O. A. Vydrov, A. F. Izmaylov, and G. E. Scuseria.,  J. Chem. Phys. 125, 224106 (2006)
+exx_alpha parameter:   0.25
+CAM hybrid functional, beta parameter:   0.11
+
+
+
+HF, or xc functionals is MGGA or hybrid functional, using the pbe fuctional results wavefuntion as the initial guess
+Start PBE Self Consistent Field Calculation : 
+scf:  1  Etot=-4.38471554  dEtot=-2.07222266   deval= 0.00003512     drho= 1.07312
+scf:  2  Etot=-6.85232408  dEtot=-2.46760854   deval= 2.84966926     drho= 517.02977
+scf:  3  Etot=-5.63741697  dEtot= 1.21490711   deval= 0.00225170     drho= 427.50765
+scf:  4  Etot=-7.10208479  dEtot=-1.46466782   deval= 0.18664954     drho= 268.18530
+scf:  5  Etot=-7.58367601  dEtot=-0.48159122   deval= 0.21619891     drho= 186.38902
+scf:  6  Etot=-7.66049898  dEtot=-0.07682297   deval= 0.10279381     drho= 128.00354
+scf:  7  Etot=-7.65294724  dEtot= 0.00755174   deval= 0.02023627     drho= 93.48097
+scf:  8  Etot=-7.69261910  dEtot=-0.03967186   deval= 0.01601428     drho= 70.60660
+scf:  9  Etot=-7.74861980  dEtot=-0.05600070   deval= 0.02738574     drho= 55.37123
+scf: 10  Etot=-7.80385642  dEtot=-0.05523662   deval= 0.02521320     drho= 42.66698
+scf: 11  Etot=-7.84434408  dEtot=-0.04048766   deval= 0.01903360     drho= 33.11652
+scf: 12  Etot=-7.86984232  dEtot=-0.02549825   deval= 0.01315816     drho= 25.88349
+scf: 13  Etot=-7.88598782  dEtot=-0.01614549   deval= 0.00874939     drho= 20.29665
+scf: 14  Etot=-7.89683960  dEtot=-0.01085178   deval= 0.00594158     drho= 15.82573
+scf: 15  Etot=-7.90434509  dEtot=-0.00750549   deval= 0.00417641     drho= 12.25423
+scf: 16  Etot=-7.90888362  dEtot=-0.00453853   deval= 0.00303863     drho= 9.48502
+scf: 17  Etot=-7.91218061  dEtot=-0.00329699   deval= 0.00228894     drho= 7.37065
+scf: 18  Etot=-7.91477103  dEtot=-0.00259042   deval= 0.00185610     drho= 5.73811
+scf: 19  Etot=-7.91702700  dEtot=-0.00225597   deval= 0.00152365     drho= 4.47602
+scf: 20  Etot=-7.91878051  dEtot=-0.00175351   deval= 0.00125046     drho= 3.50959
+scf: 21  Etot=-7.92024231  dEtot=-0.00146180   deval= 0.00099807     drho= 2.76243
+scf: 22  Etot=-7.92133159  dEtot=-0.00108928   deval= 0.00079020     drho= 2.18655
+scf: 23  Etot=-7.92217010  dEtot=-0.00083851   deval= 0.00060799     drho= 1.73655
+scf: 24  Etot=-7.92276161  dEtot=-0.00059151   deval= 0.00046464     drho= 1.38294
+scf: 25  Etot=-7.92318740  dEtot=-0.00042579   deval= 0.00034870     drho= 1.10275
+scf: 26  Etot=-7.92347022  dEtot=-0.00028283   deval= 0.00026186     drho= 0.88033
+scf: 27  Etot=-7.92366719  dEtot=-0.00019696   deval= 0.00019569     drho= 0.70267
+scf: 28  Etot=-7.92379375  dEtot=-0.00012656   deval= 0.00014802     drho= 0.56101
+scf: 29  Etot=-7.92388234  dEtot=-0.00008860   deval= 0.00011249     drho= 0.44777
+scf: 30  Etot=-7.92394037  dEtot=-0.00005802   deval= 0.00008704     drho= 0.35752
+scf: 31  Etot=-7.92398372  dEtot=-0.00004336   deval= 0.00006782     drho= 0.28540
+scf: 32  Etot=-7.92401423  dEtot=-0.00003051   deval= 0.00005356     drho= 0.22794
+scf: 33  Etot=-7.92403836  dEtot=-0.00002413   deval= 0.00004230     drho= 0.18201
+scf: 34  Etot=-7.92405572  dEtot=-0.00001736   deval= 0.00003355     drho= 0.14539
+scf: 35  Etot=-7.92406924  dEtot=-0.00001352   deval= 0.00002645     drho= 0.11610
+scf: 36  Etot=-7.92407873  dEtot=-0.00000949   deval= 0.00002087     drho= 0.09274
+scf: 37  Etot=-7.92408580  dEtot=-0.00000707   deval= 0.00001637     drho= 0.07405
+scf: 38  Etot=-7.92409058  dEtot=-0.00000478   deval= 0.00001286     drho= 0.05914
+scf: 39  Etot=-7.92409398  dEtot=-0.00000340   deval= 0.00001007     drho= 0.04722
+scf: 40  Etot=-7.92409621  dEtot=-0.00000223   deval= 0.00000791     drho= 0.03771
+scf: 41  Etot=-7.92409776  dEtot=-0.00000155   deval= 0.00000622     drho= 0.03010
+scf: 42  Etot=-7.92409877  dEtot=-0.00000100   deval= 0.00000491     drho= 0.02404
+scf: 43  Etot=-7.92409947  dEtot=-0.00000070   deval= 0.00000388     drho= 0.01919
+scf: 44  Etot=-7.92409993  dEtot=-0.00000047   deval= 0.00000308     drho= 0.01532
+scf: 45  Etot=-7.92410026  dEtot=-0.00000033   deval= 0.00000244     drho= 0.01224
+scf: 46  Etot=-7.92410049  dEtot=-0.00000023   deval= 0.00000194     drho= 0.00977
+scf: 47  Etot=-7.92410065  dEtot=-0.00000016   deval= 0.00000155     drho= 0.00781
+scf: 48  Etot=-7.92410077  dEtot=-0.00000011   deval= 0.00000123     drho= 0.00624
+scf: 49  Etot=-7.92410084  dEtot=-0.00000008   deval= 0.00000098     drho= 0.00498
+scf: 50  Etot=-7.92410089  dEtot=-0.00000005   deval= 0.00000078     drho= 0.00398
+scf: 51  Etot=-7.92410093  dEtot=-0.00000003   deval= 0.00000062     drho= 0.00318
+scf: 52  Etot=-7.92410094  dEtot=-0.00000002   deval= 0.00000049     drho= 0.00254
+scf: 53  Etot=-7.92410095  dEtot=-0.00000001   deval= 0.00000039     drho= 0.00203
+scf: 54  Etot=-7.92410096  dEtot=-0.00000000   deval= 0.00000031     drho= 0.00163
+scf: 55  Etot=-7.92410096  dEtot=-0.00000000   deval= 0.00000025     drho= 0.00130
+scf: 56  Etot=-7.92410096  dEtot= 0.00000000   deval= 0.00000020     drho= 0.00104
+scf: 57  Etot=-7.92410096  dEtot= 0.00000000   deval= 0.00000016     drho= 0.00083
+scf: 58  Etot=-7.92410095  dEtot= 0.00000000   deval= 0.00000013     drho= 0.00067
+scf: 59  Etot=-7.92410095  dEtot= 0.00000000   deval= 0.00000010     drho= 0.00053
+scf: 60  Etot=-7.92410095  dEtot= 0.00000000   deval= 0.00000008     drho= 0.00043
+
+
+
+Start Self Consistent Field Calculation : 
+----------------------------------------------------------------------------------
+scf:  1  Etot=-7.93625953  dEtot=-0.00273997   deval= 0.00001598     drho= 0.39600
+scf:  2  Etot=-7.93692398  dEtot=-0.00066445   deval= 0.00177346     drho= 0.58810
+scf:  3  Etot=-7.93693222  dEtot=-0.00000825   deval= 0.00008625     drho= 0.58715
+scf:  4  Etot=-7.93658735  dEtot= 0.00034487   deval= 0.00022675     drho= 0.47538
+scf:  5  Etot=-7.93615909  dEtot= 0.00042826   deval= 0.00024344     drho= 0.33983
+scf:  6  Etot=-7.93579335  dEtot= 0.00036573   deval= 0.00018434     drho= 0.21350
+scf:  7  Etot=-7.93567405  dEtot= 0.00011930   deval= 0.00010331     drho= 0.14212
+scf:  8  Etot=-7.93566485  dEtot= 0.00000921   deval= 0.00001956     drho= 0.11137
+scf:  9  Etot=-7.93571441  dEtot=-0.00004956   deval= 0.00001940     drho= 0.08783
+scf: 10  Etot=-7.93577766  dEtot=-0.00006325   deval= 0.00003426     drho= 0.06769
+scf: 11  Etot=-7.93585232  dEtot=-0.00007466   deval= 0.00003550     drho= 0.04764
+scf: 12  Etot=-7.93591692  dEtot=-0.00006460   deval= 0.00003116     drho= 0.03152
+scf: 13  Etot=-7.93596882  dEtot=-0.00005190   deval= 0.00002244     drho= 0.02033
+scf: 14  Etot=-7.93600034  dEtot=-0.00003152   deval= 0.00001376     drho= 0.01385
+scf: 15  Etot=-7.93601320  dEtot=-0.00001286   deval= 0.00000574     drho= 0.01109
+scf: 16  Etot=-7.93601652  dEtot=-0.00000332   deval= 0.00000030     drho= 0.00935
+scf: 17  Etot=-7.93601542  dEtot= 0.00000110   deval= 0.00000209     drho= 0.00788
+scf: 18  Etot=-7.93601217  dEtot= 0.00000325   deval= 0.00000278     drho= 0.00638
+scf: 19  Etot=-7.93600802  dEtot= 0.00000415   deval= 0.00000264     drho= 0.00502
+scf: 20  Etot=-7.93600423  dEtot= 0.00000379   deval= 0.00000207     drho= 0.00389
+scf: 21  Etot=-7.93600274  dEtot= 0.00000149   deval= 0.00000130     drho= 0.00306
+scf: 22  Etot=-7.93600240  dEtot= 0.00000033   deval= 0.00000047     drho= 0.00243
+scf: 23  Etot=-7.93600256  dEtot=-0.00000015   deval= 0.00000005     drho= 0.00193
+scf: 24  Etot=-7.93600295  dEtot=-0.00000039   deval= 0.00000012     drho= 0.00153
+scf: 25  Etot=-7.93600346  dEtot=-0.00000051   deval= 0.00000018     drho= 0.00120
+scf: 26  Etot=-7.93600394  dEtot=-0.00000047   deval= 0.00000017     drho= 0.00093
+scf: 27  Etot=-7.93600433  dEtot=-0.00000039   deval= 0.00000012     drho= 0.00072
+scf: 28  Etot=-7.93600455  dEtot=-0.00000022   deval= 0.00000006     drho= 0.00057
+SCF calculation converageed!
+
+
+State and Eigenvalue             :   
+  state num      eigenvalue energy       occupation num
+      1             -0.690057                1.0
+      2             -0.377907                1.0
+      3             -0.377892                1.0
+      4             -0.377854                1.0
+
+
+E_kinectic  =    6.22699388 (Hatree)
+E_xc        =   -2.54950972 (Hatree)
+E_hf        =   -0.61632332 (Hatree)
+E_hatree    =    9.54710077 (Hatree)
+E_loc       =  -24.96760060 (Hatree)
+E_nloc      =    0.49560325 (Hatree)
+E_pspcore   =   -0.00009580 (Hatree)
+E_NN        =    3.92782698 (Hatree)
+E_total     =   -7.93600455 (Hatree)

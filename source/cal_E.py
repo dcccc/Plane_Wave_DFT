@@ -7,7 +7,7 @@ from wavefunction_density import *
 from cal_E import *
 # from potential import *
 from hamiltionian import *
-
+from rvv10 import rvv10_nl
 try:
     import pylibxc
     libxc_installed = True
@@ -46,7 +46,8 @@ def cal_kinetic_e(psi_g, g2_vector, state_occupy_list ):
 
 # xalpha XC能
 
-def cal_E_xc(rho_value, vol, state_occupy_list , n_point, g1_vector, libxc=[]):
+def cal_E_xc(rho_value, vol, state_occupy_list , n_point, g1_vector, libxc=[],
+             rvv10_para = [0,0]):
     rho_r, rho_grad_r, kden, rho_lapl = rho_value
     is_need_tau = np.sum([xc.get_flags() & pylibxc.flags.XC_FLAGS_NEEDS_TAU  for xc in libxc]) 
     is_need_lap = np.sum([xc.get_flags() & pylibxc.flags.XC_FLAGS_NEEDS_LAPLACIAN  for xc in libxc]) 
@@ -78,8 +79,16 @@ def cal_E_xc(rho_value, vol, state_occupy_list , n_point, g1_vector, libxc=[]):
         alpha = 2. / 3.
         E_xc = -9./8.* alpha * np.cbrt(3./ np.pi) * np.sum( rho_r**(4./3.))    
         E_xc = E_xc * vol / n_point * 0.5
-    
-    return(E_xc)
+
+
+    b_value, c_value = rvv10_para
+    E_rvv10 = 0. 
+    if b_value > 0 and c_value>0:
+        E_rvv10, V_rvv10= rvv10_nl(rho_r, rho_grad_r, g1_vector, vol, is_potential=False,
+                                   b_value=b_value, c_value=c_value)
+
+
+    return(E_xc, E_rvv10)
 
 # 计算Hatree势能
 
@@ -248,7 +257,8 @@ def cal_ewald_sum(atom_pos, latt9, rec_latt, atom_charge):
 
 # 总能
 
-def cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, exx_alpha=0.0):
+def cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, exx_alpha=0.0, 
+                exx_lr = 0., rvv10_para=[0.,0.] ):
     
 	
     state_occupy_list = input.state_occupy_list
@@ -269,6 +279,7 @@ def cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, e
     n_gxw          = g_vector.n_gxw
     g_vector_mask  = g_vector.g_vector_mask
     op_coul        = g_vector.op_coul
+    op_coul_lr     = g_vector.op_coul_lr
 	
     n_point    = np.prod(grid_point)
     
@@ -276,14 +287,17 @@ def cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, e
 
     E_hf = 0.0 
     if exx_alpha > 0.0:
-        E_hf  = cal_hf_energy(psi_g_3d, op_coul[g_vector_mask] , g_vector_mask) / vol /2 * exx_alpha
-
+        E_hf  = cal_hf_energy(psi_g_3d, op_coul[g_vector_mask] ,   g_vector_mask) / vol /2 * exx_alpha
+    if exx_lr    != 0.0:
+        E_hf += cal_hf_energy(psi_g_3d, op_coul_lr[g_vector_mask] , g_vector_mask) / vol /2 * exx_lr
 
     E_kinectic = cal_kinetic_e(psi_g_3d, g2_vector, state_occupy_list )
 
     E_xc = 0.0
+    E_rvv10 = 0.0
     if exx_alpha != 1.0:
-        E_xc       = cal_E_xc(rho_value, vol, state_occupy_list , n_point, g1_vector, libxc=libxc)
+        E_xc, E_rvv10 = cal_E_xc(rho_value, vol, state_occupy_list , n_point, g1_vector, 
+                                 libxc=libxc, rvv10_para=rvv10_para)
     
     E_hatree   = cal_E_hatree(rho_r, g2_vector, g_vector_mask.copy(), vol, n_point, grid_point)    
     
@@ -295,7 +309,7 @@ def cal_E_total(psi_g_3d, V_loc_r, rho_value, beta_nl, input, g_vector, libxc, e
     
     E_NN       = cal_ewald_sum(atom_pos, latt9, rec_latt, atom_charge) 
     
-    E_total    = [E_kinectic, E_xc, E_hf, E_hatree, E_loc, E_ps_nl, E_pscore, E_NN] 
+    E_total    = [E_kinectic, E_xc, E_hf, E_hatree, E_loc, E_ps_nl, E_pscore, E_NN, E_rvv10] 
     
     
     

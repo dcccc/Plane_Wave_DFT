@@ -1,0 +1,157 @@
+
+
+       ---------------------------
+       --                       --
+       --     Plane Wave DFT    --
+       --       by  dcccc       --
+       --        2021.9.9       --
+       --                       --
+       ---------------------------
+
+
+
+
+Read input file
+State number not set!
+Use occupied state number!
+
+
+
+Realspace Lattice Vector ( Bohr )
+       16.000000       0.000000       0.000000
+        0.000000      16.000000       0.000000
+        0.000000       0.000000      16.000000
+
+
+Reciprocal Lattice Vectors ( Bohr^-1 )
+        0.392699       0.000000       0.000000
+        0.000000       0.392699       0.000000
+        0.000000       0.000000       0.392699
+
+
+Structure Atom Number: 5
+
+
+Atom Coordinate and Valence Electron Number:
+      atom           x               y               z         valence electron num
+       C        7.312017        8.101006        8.396370              4
+       H        9.375976        8.101025        8.396370              1
+       H        6.624043        6.323889        9.189129              1
+       H        6.624043        8.303037        6.460969              1
+       H        6.624024        9.676112        9.539031              1
+
+
+Total Valence Electron Num           : 8
+Number of occpuied state             : 4
+Number of empty state                : 0
+
+
+Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
+Eelectron Density Cutoff Energy      :  60.00 ( Hartree )
+Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
+Reciprocal Grid Point Number         :   60    60    60
+Wavefunction Point number            :   11363
+Reciprocal Point number              :   91047
+
+
+XC functional                        :
+Functional ID: 130
+Functional Name: gga_c_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 1
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+Functional ID: 101
+Functional Name: gga_x_pbe
+Attributes:
+    Name: Perdew, Burke & Ernzerhof
+    Kind: 0
+  Family: 2
+Citations:
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 77, 3865 (1996)
+   J. P. Perdew, K. Burke, and M. Ernzerhof.,  Phys. Rev. Lett. 78, 1396 (1997)
+
+
+rvv10 nonlocal functional used(PHYSICAL REVIEW B 87, 041108(R) (2013))
+the b value is 6.300000
+the c value is 0.009300
+
+
+
+Start Self Consistent Field Calculation :
+----------------------------------------------------------------------------------
+scf:  1  Etot=-3.08983241  dEtot= 3.21493213   deval= 0.38571288     drho= 219.31372
+scf:  2  Etot=-8.21736813  dEtot=-5.12753572   deval= 2.52265730     drho= 162.50108
+scf:  3  Etot=-7.90499280  dEtot= 0.31237533   deval= 0.08787235     drho= 186.56788
+scf:  4  Etot=-7.90730175  dEtot=-0.00230895   deval= 0.05030049     drho= 118.81954
+scf:  5  Etot=-7.89457916  dEtot= 0.01272259   deval= 0.07653651     drho= 57.46142
+scf:  6  Etot=-7.84093162  dEtot= 0.05364754   deval= 0.04723947     drho= 28.82798
+scf:  7  Etot=-7.82054861  dEtot= 0.02038301   deval= 0.01354188     drho= 21.56876
+scf:  8  Etot=-7.84323131  dEtot=-0.02268270   deval= 0.00464550     drho= 16.61420
+scf:  9  Etot=-7.86827349  dEtot=-0.02504218   deval= 0.00971105     drho= 12.20054
+scf: 10  Etot=-7.89223993  dEtot=-0.02396644   deval= 0.00781188     drho= 8.74869
+scf: 11  Etot=-7.90634221  dEtot=-0.01410228   deval= 0.00531192     drho= 6.79496
+scf: 12  Etot=-7.91192640  dEtot=-0.00558419   deval= 0.00283628     drho= 5.52851
+scf: 13  Etot=-7.91543565  dEtot=-0.00350925   deval= 0.00132383     drho= 4.39405
+scf: 14  Etot=-7.91775672  dEtot=-0.00232107   deval= 0.00078381     drho= 3.46257
+scf: 15  Etot=-7.91916543  dEtot=-0.00140871   deval= 0.00050293     drho= 2.68011
+scf: 16  Etot=-7.91995685  dEtot=-0.00079143   deval= 0.00034897     drho= 2.05055
+scf: 17  Etot=-7.89516107  dEtot= 0.02479578   deval= 0.00626855     drho= 1.58722    with rvv10
+scf: 18  Etot=-7.89517866  dEtot=-0.00001759   deval= 0.00028967     drho= 1.25218    with rvv10
+scf: 19  Etot=-7.89466388  dEtot= 0.00051478   deval= 0.00018230     drho= 0.93372    with rvv10
+scf: 20  Etot=-7.89403424  dEtot= 0.00062964   deval= 0.00016150     drho= 0.70379    with rvv10
+scf: 21  Etot=-7.89388401  dEtot= 0.00015023   deval= 0.00007253     drho= 0.55069    with rvv10
+scf: 22  Etot=-7.89380109  dEtot= 0.00008291   deval= 0.00001815     drho= 0.43994    with rvv10
+scf: 23  Etot=-7.89385900  dEtot=-0.00005791   deval= 0.00004612     drho= 0.35353    with rvv10
+scf: 24  Etot=-7.89394353  dEtot=-0.00008453   deval= 0.00006054     drho= 0.28502    with rvv10
+scf: 25  Etot=-7.89403092  dEtot=-0.00008739   deval= 0.00005562     drho= 0.22922    with rvv10
+scf: 26  Etot=-7.89411387  dEtot=-0.00008296   deval= 0.00004521     drho= 0.18441    with rvv10
+scf: 27  Etot=-7.89417539  dEtot=-0.00006151   deval= 0.00003348     drho= 0.14843    with rvv10
+scf: 28  Etot=-7.89420790  dEtot=-0.00003251   deval= 0.00002177     drho= 0.11944    with rvv10
+scf: 29  Etot=-7.89421872  dEtot=-0.00001081   deval= 0.00001253     drho= 0.09604    with rvv10
+scf: 30  Etot=-7.89422212  dEtot=-0.00000341   deval= 0.00000676     drho= 0.07725    with rvv10
+scf: 31  Etot=-7.89422104  dEtot= 0.00000109   deval= 0.00000407     drho= 0.06209    with rvv10
+scf: 32  Etot=-7.89421849  dEtot= 0.00000255   deval= 0.00000259     drho= 0.04994    with rvv10
+scf: 33  Etot=-7.89421563  dEtot= 0.00000286   deval= 0.00000195     drho= 0.04016    with rvv10
+scf: 34  Etot=-7.89421336  dEtot= 0.00000227   deval= 0.00000168     drho= 0.03233    with rvv10
+scf: 35  Etot=-7.89421225  dEtot= 0.00000111   deval= 0.00000161     drho= 0.02604    with rvv10
+scf: 36  Etot=-7.89421217  dEtot= 0.00000008   deval= 0.00000157     drho= 0.02098    with rvv10
+scf: 37  Etot=-7.89421252  dEtot=-0.00000035   deval= 0.00000145     drho= 0.01691    with rvv10
+scf: 38  Etot=-7.89421303  dEtot=-0.00000051   deval= 0.00000125     drho= 0.01364    with rvv10
+scf: 39  Etot=-7.89421348  dEtot=-0.00000045   deval= 0.00000103     drho= 0.01101    with rvv10
+scf: 40  Etot=-7.89421384  dEtot=-0.00000036   deval= 0.00000081     drho= 0.00889    with rvv10
+scf: 41  Etot=-7.89421407  dEtot=-0.00000023   deval= 0.00000063     drho= 0.00717    with rvv10
+scf: 42  Etot=-7.89421420  dEtot=-0.00000013   deval= 0.00000048     drho= 0.00579    with rvv10
+scf: 43  Etot=-7.89421424  dEtot=-0.00000004   deval= 0.00000036     drho= 0.00468    with rvv10
+scf: 44  Etot=-7.89421424  dEtot= 0.00000000   deval= 0.00000028     drho= 0.00378    with rvv10
+scf: 45  Etot=-7.89421421  dEtot= 0.00000003   deval= 0.00000021     drho= 0.00305    with rvv10
+scf: 46  Etot=-7.89421417  dEtot= 0.00000004   deval= 0.00000017     drho= 0.00246    with rvv10
+scf: 47  Etot=-7.89421414  dEtot= 0.00000003   deval= 0.00000013     drho= 0.00199    with rvv10
+scf: 48  Etot=-7.89421411  dEtot= 0.00000003   deval= 0.00000011     drho= 0.00161    with rvv10
+scf: 49  Etot=-7.89421409  dEtot= 0.00000002   deval= 0.00000009     drho= 0.00130    with rvv10
+scf: 50  Etot=-7.89421408  dEtot= 0.00000001   deval= 0.00000007     drho= 0.00105    with rvv10
+scf: 51  Etot=-7.89421407  dEtot= 0.00000001   deval= 0.00000006     drho= 0.00085    with rvv10
+SCF calculation converageed!
+
+
+State and Eigenvalue             :
+  state num      eigenvalue energy       occupation num
+      1             -0.611546                1.0
+      2             -0.330257                1.0
+      3             -0.330242                1.0
+      4             -0.330212                1.0
+
+
+E_kinectic  =    6.23537671 (Hatree)
+E_xc        =   -3.14788057 (Hatree)
+E_hf        =    0.00000000 (Hatree)
+E_hatree    =    9.52520298 (Hatree)
+E_loc       =  -24.95948348 (Hatree)
+E_nloc      =    0.49496450 (Hatree)
+E_pspcore   =   -0.00009580 (Hatree)
+E_NN        =    3.92782698 (Hatree)
+E_rvv10     =    0.02987461 (Hatree)
+E_total     =   -7.89421407 (Hatree)

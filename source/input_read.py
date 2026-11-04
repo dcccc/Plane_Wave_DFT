@@ -145,9 +145,16 @@ class Input(object):
             # read xc functional
             if line_split[0] == "xc" :
                 self.xc = line_split[1:]
+                if "rvv10" in line_split:
+                    self.xc = [i for i in self.xc if i !="rvv10"]
+                    from rvv10 import xc_rvv10_para
+                    tmp_xc_name = ",".join(sorted(self.xc))
+                    self.rvv10_para = xc_rvv10_para.get(tmp_xc_name, [6.3, 0.0093])
+                else:
+                    self.rvv10_para = [0., 0.]
             else:
                 self.xc = []
-                
+           
         
         self.rho_cutoff  =  self.wf_cutoff * 4.
         

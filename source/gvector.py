@@ -61,7 +61,7 @@ class G_vector(object):
         # print("g2_min", np.min(self.g2_vector[self.g_vector_mask>0.]))
     
 
-    def cal_op_coul(self, beta = 0.0 ):
+    def cal_op_coul(self, beta = 0.0, exx_lr = 0. ):
         self.op_coul  = np.zeros(self.grid_point, dtype = np.float64)
         self.op_coul[self.g_vector_mask]  = self.g2_vector[self.g_vector_mask]
 
@@ -72,6 +72,18 @@ class G_vector(object):
         if beta > 0.0 :
             self.op_coul[self.g_vector_mask] = self.op_coul[self.g_vector_mask] *(1.0 - \
                                                 np.exp(-self.g2_vector[self.g_vector_mask]/(4*beta**2)))
-            # when g->0 , 4pi(1.0-exp(-|g|^2/4/beta^2))/|g|^2 -> pi/beta^2  (tailor expansion)
+            # when g->0 , 4pi(1.0-exp(-|g|^2/4/beta^2))/|g|^2 -> pi/beta^2  (taylor expansion)
             # which is same to the method in quantum espresso
             self.op_coul[0,0,0] = np.pi / beta**2
+
+        if exx_lr != 0.0:
+            self.op_coul_lr = np.zeros(self.grid_point, dtype = np.float64)
+            self.op_coul_lr[0,0,0] = 1.0  # avoid divied by zero
+            self.op_coul_lr[self.g_vector_mask]= 4 * np.pi / self.op_coul_lr[self.g_vector_mask]
+            self.op_coul_lr  = np.zeros(self.grid_point, dtype = np.float64)
+            self.op_coul_lr[self.g_vector_mask] = self.op_coul_lr[self.g_vector_mask] *(0.0 - \
+                                                np.exp(-self.g2_vector[self.g_vector_mask]/(4*beta**2)))
+
+            self.op_coul_lr[0,0,0] = 0.0
+        else:
+            self.op_coul_lr = None

@@ -122,7 +122,7 @@ atom_charge   = input.atom_charge
 atom_pos      = input.coord
 latt9         = input.latt9
 rec_latt      = input.rec_latt 
-
+rvv10_para    = input.rvv10_para
 
 gx_vector_mask = g_vector.gx_vector_mask
 g1_vector      = g_vector.g1_vector
@@ -143,40 +143,54 @@ is_need_lap = np.sum([xc.get_flags() & pylibxc.flags.XC_FLAGS_NEEDS_LAPLACIAN  f
 is_hybrid   = [xc.get_flags() & pylibxc.flags.XC_FAMILY_HYB_LDA  for xc in libxc]
 is_hybrid  += [xc.get_flags() & pylibxc.flags.XC_FAMILY_HYB_GGA  for xc in libxc]
 is_hybrid  += [xc.get_flags() & pylibxc.flags.XC_FAMILY_HYB_MGGA  for xc in libxc]
-is_came_hybrid = [xc.get_flags() & pylibxc.flags.XC_FLAGS_HYB_CAM  for xc in libxc]
+is_cam_hybrid = [xc.get_flags() & pylibxc.flags.XC_FLAGS_HYB_CAM  for xc in libxc]
 
 
 # if is_hybrid > 0, get the exx_alpha and cam_parameters, then calculate the coulomb potential for hybrid functional
 beta = 0.0
+exx_lr = 0.
 # print(is_hybrid)
 if np.sum(is_hybrid) > 0:
     exx_alpha = [xc.get_hyb_exx_coef() for n, xc in enumerate(libxc) 
                  if (is_hybrid[n] or is_hybrid[2*n] or is_hybrid[3*n])and "HYB" == xc_name[n][:3]
-                 and not is_came_hybrid[n]]
+                 and not is_cam_hybrid[n]]
     # print("exx_alpha list:", exx_alpha)
     exx_alpha = np.sum(exx_alpha)
-    cam_parameters =  [xc.get_cam_coef() for n, xc in enumerate(libxc)  if is_came_hybrid[n]]
-    if len(cam_parameters) >0:
-        exx_alpha += cam_parameters[0][-1]
+    cam_parameters =  [xc.get_cam_coef() for n, xc in enumerate(libxc)  if is_cam_hybrid[n]]
+    if len(cam_parameters) > 0:
+        # exx_alpha += cam_parameters[0][-1]
         beta = cam_parameters[0][0]
+        # (cam_parameters[0][1]-cam_parameters[0][2]*erf(w*r12))/r12
+        exx_alpha = cam_parameters[0][1] + cam_parameters[0][2]
+        exx_lr    = cam_parameters[0][1] 
 
 if exx_alpha > 0.0:
     print("exx_alpha parameter: % 6.2f" %(exx_alpha))
+
+# for the range seperated hybrid functional, the part of exact HF exchange is calculated 
+# by (cam_alpha*erfc(w*r12) + exx_lr*erf(w*r12))/r12 
+if exx_lr != 0. :
+    print("exx_lr    parameter: % 6.2f" %(exx_lr))
 if beta > 0.0:
     print("CAM hybrid functional, beta parameter: % 6.2f" %(beta))
+if np.sum(rvv10_para)>0:
+    print("\n")
+    print("rvv10 nonlocal functional used(PHYSICAL REVIEW B 87, 041108(R) (2013))")
+    print(f"the b value is {rvv10_para[0]:8.6f}")
+    print(f"the c value is {rvv10_para[1]:8.6f}")
 
 
-
-g_vector.cal_op_coul(beta=beta)
+g_vector.cal_op_coul(beta=beta, exx_lr=exx_lr)
 is_hybrid = exx_alpha > 0.0
 
 
-if is_need_tau > 0 or is_need_lap > 0 or is_hf or is_hybrid > 0:
+if is_need_tau > 0 or is_need_lap > 0 or is_hf or is_hybrid :
     print("\n\n")
     print("HF, or xc functionals is MGGA or hybrid functional, using the pbe fuctional results wavefuntion as the initial guess")
     print("Start PBE Self Consistent Field Calculation : ")
     pbe = [pylibxc.LibXCFunctional(i, "unpolarized") for i in ["GGA_X_PBE", "GGA_C_PBE"]]
-    eval_final, psi_final, rho_final, E_pw, is_converged = scf(V_loc_r, init_psi_g_3d, init_rho_r, beta_nl, g_vector, input, pbe)
+    eval_final, psi_final, rho_final, E_pw, is_converged = scf(V_loc_r, init_psi_g_3d, init_rho_r, beta_nl, g_vector,
+                                                               input, pbe, rvv10_para = rvv10_para)
     init_psi_g_3d = psi_final
 
 print("\n\n")
@@ -191,8 +205,11 @@ print("-------------------------------------------------------------------------
 
 eval_final, init_psi_g_3d, init_rho_r, E_pw, is_converged =  scf(V_loc_r, init_psi_g_3d, init_rho_r, beta_nl, \
                           g_vector, input, libxc, 
-                          is_hf=is_hf, is_hybrid=is_hybrid, exx_alpha=exx_alpha)
+                          is_hf=is_hf, is_hybrid=is_hybrid, exx_alpha=exx_alpha, exx_lr=exx_lr,
+                          rvv10_para = rvv10_para)
 
+# np.save("./psi_g_3d.npy", init_psi_g_3d)
+# np.save("./g1vecotr.npy", g1_vector)
 
 if is_converged :
     print("SCF calculation converageed!")
@@ -213,4 +230,6 @@ print("E_loc       =  %12.8f (Hatree)"%(E_pw[4]))
 print("E_nloc      =  %12.8f (Hatree)"%(E_pw[5]))
 print("E_pspcore   =  %12.8f (Hatree)"%(E_pw[6]))
 print("E_NN        =  %12.8f (Hatree)"%(E_pw[7]))
+if E_pw[8]!=0.:
+    print("E_rvv10     =  %12.8f (Hatree)"%(E_pw[8]))
 print("E_total     =  %12.8f (Hatree)"%(np.sum(E_pw)))

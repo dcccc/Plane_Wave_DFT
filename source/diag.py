@@ -257,9 +257,10 @@ def calc_grad_evals( H_psi, psi_g ):
     return(grad)
 
 
-def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul, \
+def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul, op_coul_lr, \
                   grid_point, gx_vector_mask, n_state_all, ps_list, atom_symbol, vol,
-                   state_occupy_list, libxc, phi_ia, eval_threfold=0.01, exx_alpha=0.0):
+                   state_occupy_list, libxc, phi_ia, phi_ia_lr, eval_threfold=0.01, exx_alpha=0.0, 
+                   exx_lr=0., rvv10_para = [0.,0.]):
     
     Ngw = gx_vector_mask.sum()
     d      = np.zeros((n_state_all, Ngw))
@@ -271,10 +272,11 @@ def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul
     gt     = np.zeros((n_state_all, Ngw))
     
     # V_xc_all = []
-    V_xc_all = cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = libxc)
-    H_psi = op_H(V_loc_r, V_xc_all, psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, op_coul,
-                 grid_point, ps_list, atom_symbol, 
-                 vol, state_occupy_list, phi_ia, exx_alpha)
+    V_xc_all, E_rvv10 = cal_V_xc(rho_value, g1_vector, g2_vector, vol, state_occupy_list, libxc = libxc,
+                        rvv10_para = rvv10_para)
+    H_psi = op_H(V_loc_r, V_xc_all, psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, 
+                op_coul,op_coul_lr, grid_point, ps_list, atom_symbol, 
+                vol, state_occupy_list, phi_ia, phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr)
     psi_g_1d = np.array([i[gx_vector_mask] for i in psi_g_3d])
     H_psi_1d = np.array([i[gx_vector_mask] for i in H_psi])
     Hr =  np.dot(np.conj(psi_g_1d), H_psi_1d.T)
@@ -290,6 +292,7 @@ def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul
     beta = 0.0
     I_CG_BETA = 3
     for iter0 in range(100):
+        
         
         H_psi_1d = np.array([i[gx_vector_mask] for i in H_psi])
         g = calc_grad_evals( H_psi_1d, psi_g_1d )
@@ -321,9 +324,9 @@ def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul
         
         
         # H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, grid_point, ps_list, atom_symbol, vol, state_occupy_list)
-        H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, op_coul, 
-                     grid_point, ps_list, atom_symbol, 
-                     vol, state_occupy_list, phi_ia, exx_alpha)
+        H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, 
+                     op_coul, op_coul_lr, grid_point, ps_list, atom_symbol, 
+                     vol, state_occupy_list, phi_ia, phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr)
         
         H_psi_1d = np.array([i[gx_vector_mask] for i in H_psi])
         gt = calc_grad_evals( H_psi_1d, tmp_psi )
@@ -344,9 +347,9 @@ def diag_cg(V_loc_r, psi_g_3d, rho_value, beta_nl, g2_vector, g1_vector, op_coul
 
         # rho_r_all = cal_rhoe(psi_g_3d, vol, state_occupy_list, grid_point)
         # H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, grid_point, ps_list, atom_symbol, vol, state_occupy_list)
-        H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, op_coul, 
-                     grid_point, ps_list, atom_symbol, 
-                     vol, state_occupy_list, phi_ia)
+        H_psi = op_H(V_loc_r, V_xc_all, tmp_psi_g_3d, rho_value[0], beta_nl, g2_vector, g1_vector, 
+                    op_coul, op_coul_lr, grid_point, ps_list, atom_symbol, 
+                     vol, state_occupy_list, phi_ia, phi_ia_lr, exx_alpha=exx_alpha, exx_lr=exx_lr)
 
         H_psi_1d = np.array([i[gx_vector_mask] for i in H_psi])
         Hr =  np.dot(np.conj(psi_g_1d), H_psi_1d.T)
