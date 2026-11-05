@@ -1,12 +1,12 @@
 
 
-       ---------------------------
-       --                       --
-       --     Plane Wave DFT    --
-       --       by  dcccc       --
-       --        2021.9.9       --
-       --                       --
-       ---------------------------
+       ---------------------------      
+       --                       --      
+       --     Plane Wave DFT    --      
+       --       by  dcccc       --      
+       --        2021.9.9       --      
+       --                       --      
+       ---------------------------      
 
 
 
@@ -38,17 +38,17 @@ Atom Coordinate and Valence Electron Number:
        N        1.181079        0.000000        0.000000              5
 
 
-Total Valence Electron Num           : 10
-Number of occpuied state             : 5
-Number of empty state                : 0
+Total Valence Electron Num           : 10 
+Number of occpuied state             : 5 
+Number of empty state                : 0 
 
 
 Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
 Eelectron Density Cutoff Energy      :  60.00 ( Hartree )
 Eelectron Wavefunction Cutoff Energy :  15.00 ( Hartree )
 Reciprocal Grid Point Number         :   60    60    60
-Wavefunction Point number            :   11363
-Reciprocal Point number              :   91047
+Wavefunction Point number            :   11363            
+Reciprocal Point number              :   91047             
 
 
 XC functional                        :
@@ -74,118 +74,123 @@ Citations:
 
 
 HF, or xc functionals is MGGA or hybrid functional, using the pbe fuctional results wavefuntion as the initial guess
-Start PBE Self Consistent Field Calculation :
-scf:  1  Etot=-17.72028225  dEtot=-2.82566751   deval= 0.00025588     drho= 0.13406
-scf:  2  Etot=-19.10761672  dEtot=-1.38733448   deval= 2.80430678     drho= 404.47217
-scf:  3  Etot=-18.43189811  dEtot= 0.67571861   deval= 0.00005716     drho= 324.42978
-scf:  4  Etot=-19.27540946  dEtot=-0.84351135   deval= 0.25410464     drho= 138.87565
-scf:  5  Etot=-18.93473883  dEtot= 0.34067062   deval= 0.23343495     drho= 84.38414
-scf:  6  Etot=-18.90804273  dEtot= 0.02669611   deval= 0.02338092     drho= 64.01934
-scf:  7  Etot=-18.96944303  dEtot=-0.06140030   deval= 0.02836400     drho= 50.80003
-scf:  8  Etot=-19.02619794  dEtot=-0.05675492   deval= 0.02809063     drho= 40.81394
-scf:  9  Etot=-19.06259600  dEtot=-0.03639805   deval= 0.02065150     drho= 33.03036
-scf: 10  Etot=-19.08408890  dEtot=-0.02149290   deval= 0.01408520     drho= 26.67368
-scf: 11  Etot=-19.09971955  dEtot=-0.01563065   deval= 0.00965101     drho= 21.54395
-scf: 12  Etot=-19.10958656  dEtot=-0.00986701   deval= 0.00683485     drho= 17.34577
-scf: 13  Etot=-19.11599434  dEtot=-0.00640778   deval= 0.00475667     drho= 13.92365
-scf: 14  Etot=-19.11982666  dEtot=-0.00383231   deval= 0.00335967     drho= 11.13250
-scf: 15  Etot=-19.12214754  dEtot=-0.00232088   deval= 0.00240131     drho= 8.86075
-scf: 16  Etot=-19.12354216  dEtot=-0.00139462   deval= 0.00176820     drho= 7.02668
-scf: 17  Etot=-19.12437870  dEtot=-0.00083654   deval= 0.00134316     drho= 5.55234
-scf: 18  Etot=-19.12498220  dEtot=-0.00060351   deval= 0.00105235     drho= 4.38231
-scf: 19  Etot=-19.12546608  dEtot=-0.00048388   deval= 0.00085136     drho= 3.45990
-scf: 20  Etot=-19.12591565  dEtot=-0.00044957   deval= 0.00069830     drho= 2.73350
-scf: 21  Etot=-19.12632345  dEtot=-0.00040780   deval= 0.00057741     drho= 2.16577
-scf: 22  Etot=-19.12669407  dEtot=-0.00037062   deval= 0.00047456     drho= 1.71634
-scf: 23  Etot=-19.12701314  dEtot=-0.00031907   deval= 0.00038816     drho= 1.36441
-scf: 24  Etot=-19.12729120  dEtot=-0.00027805   deval= 0.00031450     drho= 1.08530
-scf: 25  Etot=-19.12751602  dEtot=-0.00022482   deval= 0.00025364     drho= 0.86523
-scf: 26  Etot=-19.12770532  dEtot=-0.00018930   deval= 0.00020259     drho= 0.69054
-scf: 27  Etot=-19.12785107  dEtot=-0.00014574   deval= 0.00016172     drho= 0.55182
-scf: 28  Etot=-19.12797050  dEtot=-0.00011944   deval= 0.00012800     drho= 0.44156
-scf: 29  Etot=-19.12806112  dEtot=-0.00009062   deval= 0.00010175     drho= 0.35361
-scf: 30  Etot=-19.12813442  dEtot=-0.00007330   deval= 0.00008039     drho= 0.28343
-scf: 31  Etot=-19.12819033  dEtot=-0.00005590   deval= 0.00006392     drho= 0.22713
-scf: 32  Etot=-19.12823523  dEtot=-0.00004490   deval= 0.00005060     drho= 0.18206
-scf: 33  Etot=-19.12826981  dEtot=-0.00003458   deval= 0.00004030     drho= 0.14591
-scf: 34  Etot=-19.12829752  dEtot=-0.00002771   deval= 0.00003199     drho= 0.11711
-scf: 35  Etot=-19.12831915  dEtot=-0.00002163   deval= 0.00002554     drho= 0.09415
-scf: 36  Etot=-19.12833657  dEtot=-0.00001742   deval= 0.00002033     drho= 0.07586
-scf: 37  Etot=-19.12835038  dEtot=-0.00001382   deval= 0.00001626     drho= 0.06122
-scf: 38  Etot=-19.12836141  dEtot=-0.00001103   deval= 0.00001296     drho= 0.04946
-scf: 39  Etot=-19.12837026  dEtot=-0.00000885   deval= 0.00001036     drho= 0.03996
-scf: 40  Etot=-19.12837721  dEtot=-0.00000695   deval= 0.00000826     drho= 0.03226
-scf: 41  Etot=-19.12838284  dEtot=-0.00000563   deval= 0.00000659     drho= 0.02604
-scf: 42  Etot=-19.12838718  dEtot=-0.00000434   deval= 0.00000526     drho= 0.02104
-scf: 43  Etot=-19.12839076  dEtot=-0.00000358   deval= 0.00000420     drho= 0.01707
-scf: 44  Etot=-19.12839346  dEtot=-0.00000271   deval= 0.00000335     drho= 0.01391
-scf: 45  Etot=-19.12839574  dEtot=-0.00000228   deval= 0.00000267     drho= 0.01139
-scf: 46  Etot=-19.12839743  dEtot=-0.00000169   deval= 0.00000213     drho= 0.00933
-scf: 47  Etot=-19.12839887  dEtot=-0.00000144   deval= 0.00000170     drho= 0.00764
-scf: 48  Etot=-19.12839992  dEtot=-0.00000105   deval= 0.00000136     drho= 0.00624
-scf: 49  Etot=-19.12840083  dEtot=-0.00000091   deval= 0.00000108     drho= 0.00509
-scf: 50  Etot=-19.12840148  dEtot=-0.00000065   deval= 0.00000086     drho= 0.00415
-scf: 51  Etot=-19.12840206  dEtot=-0.00000058   deval= 0.00000069     drho= 0.00340
-scf: 52  Etot=-19.12840246  dEtot=-0.00000040   deval= 0.00000055     drho= 0.00279
-scf: 53  Etot=-19.12840283  dEtot=-0.00000037   deval= 0.00000044     drho= 0.00231
-scf: 54  Etot=-19.12840308  dEtot=-0.00000025   deval= 0.00000035     drho= 0.00190
-scf: 55  Etot=-19.12840331  dEtot=-0.00000023   deval= 0.00000028     drho= 0.00158
-scf: 56  Etot=-19.12840346  dEtot=-0.00000015   deval= 0.00000022     drho= 0.00130
-scf: 57  Etot=-19.12840361  dEtot=-0.00000015   deval= 0.00000018     drho= 0.00108
-scf: 58  Etot=-19.12840370  dEtot=-0.00000009   deval= 0.00000014     drho= 0.00089
-scf: 59  Etot=-19.12840380  dEtot=-0.00000010   deval= 0.00000011     drho= 0.00075
-scf: 60  Etot=-19.12840386  dEtot=-0.00000006   deval= 0.00000009     drho= 0.00063
+Start PBE Self Consistent Field Calculation : 
+scf:  1  Etot=-17.72510518  dEtot=-2.84178740   deval= 0.00031125     drho= 2.30190   
+scf:  2  Etot=-19.06713700  dEtot=-1.34203182   deval= 2.81082501     drho= 405.36348   
+scf:  3  Etot=-18.39090497  dEtot= 0.67623203   deval= 0.00008778     drho= 325.18277   
+scf:  4  Etot=-19.27476311  dEtot=-0.88385813   deval= 0.25326823     drho= 139.83659   
+scf:  5  Etot=-18.94102632  dEtot= 0.33373679   deval= 0.23378355     drho= 84.66870   
+scf:  6  Etot=-18.90135005  dEtot= 0.03967627   deval= 0.02320208     drho= 65.19084   
+scf:  7  Etot=-18.95940896  dEtot=-0.05805891   deval= 0.02795903     drho= 51.86326   
+scf:  8  Etot=-19.02892467  dEtot=-0.06951570   deval= 0.02831759     drho= 41.47587   
+scf:  9  Etot=-19.08009249  dEtot=-0.05116782   deval= 0.02101838     drho= 34.35966   
+scf: 10  Etot=-19.08186332  dEtot=-0.00177083   deval= 0.01358236     drho= 27.67693   
+scf: 11  Etot=-19.09278696  dEtot=-0.01092363   deval= 0.00797313     drho= 22.27297   
+scf: 12  Etot=-19.10685570  dEtot=-0.01406874   deval= 0.00692483     drho= 17.63780   
+scf: 13  Etot=-19.11478911  dEtot=-0.00793341   deval= 0.00530900     drho= 13.86932   
+scf: 14  Etot=-19.11785894  dEtot=-0.00306983   deval= 0.00355089     drho= 11.07565   
+scf: 15  Etot=-19.12025143  dEtot=-0.00239250   deval= 0.00248447     drho= 8.88717   
+scf: 16  Etot=-19.12188176  dEtot=-0.00163033   deval= 0.00195683     drho= 7.18303   
+scf: 17  Etot=-19.12316824  dEtot=-0.00128647   deval= 0.00153023     drho= 5.81372   
+scf: 18  Etot=-19.12417735  dEtot=-0.00100912   deval= 0.00122489     drho= 4.65784   
+scf: 19  Etot=-19.12500590  dEtot=-0.00082855   deval= 0.00097290     drho= 3.67081   
+scf: 20  Etot=-19.12569600  dEtot=-0.00069010   deval= 0.00077969     drho= 2.84514   
+scf: 21  Etot=-19.12624451  dEtot=-0.00054851   deval= 0.00062149     drho= 2.18857   
+scf: 22  Etot=-19.12668600  dEtot=-0.00044149   deval= 0.00049605     drho= 1.74516   
+scf: 23  Etot=-19.12702375  dEtot=-0.00033775   deval= 0.00039579     drho= 1.42344   
+scf: 24  Etot=-19.12731294  dEtot=-0.00028919   deval= 0.00031694     drho= 1.17947   
+scf: 25  Etot=-19.12752667  dEtot=-0.00021373   deval= 0.00025306     drho= 0.98148   
+scf: 26  Etot=-19.12771094  dEtot=-0.00018427   deval= 0.00020189     drho= 0.79775   
+scf: 27  Etot=-19.12785102  dEtot=-0.00014008   deval= 0.00016100     drho= 0.63095   
+scf: 28  Etot=-19.12797032  dEtot=-0.00011930   deval= 0.00012808     drho= 0.47940   
+scf: 29  Etot=-19.12805825  dEtot=-0.00008792   deval= 0.00010190     drho= 0.35787   
+scf: 30  Etot=-19.12813229  dEtot=-0.00007404   deval= 0.00008074     drho= 0.28372   
+scf: 31  Etot=-19.12818430  dEtot=-0.00005201   deval= 0.00006426     drho= 0.23563   
+scf: 32  Etot=-19.12823299  dEtot=-0.00004869   deval= 0.00005117     drho= 0.20259   
+scf: 33  Etot=-19.12826576  dEtot=-0.00003277   deval= 0.00004094     drho= 0.17506   
+scf: 34  Etot=-19.12829599  dEtot=-0.00003022   deval= 0.00003250     drho= 0.14593   
+scf: 35  Etot=-19.12831744  dEtot=-0.00002145   deval= 0.00002600     drho= 0.11631   
+scf: 36  Etot=-19.12833629  dEtot=-0.00001885   deval= 0.00002065     drho= 0.08717   
+scf: 37  Etot=-19.12834955  dEtot=-0.00001326   deval= 0.00001649     drho= 0.06243   
+scf: 38  Etot=-19.12836158  dEtot=-0.00001202   deval= 0.00001309     drho= 0.04901   
+scf: 39  Etot=-19.12836934  dEtot=-0.00000777   deval= 0.00001047     drho= 0.04208   
+scf: 40  Etot=-19.12837740  dEtot=-0.00000806   deval= 0.00000833     drho= 0.03798   
+scf: 41  Etot=-19.12838232  dEtot=-0.00000492   deval= 0.00000669     drho= 0.03410   
+scf: 42  Etot=-19.12838729  dEtot=-0.00000496   deval= 0.00000530     drho= 0.02895   
+scf: 43  Etot=-19.12839056  dEtot=-0.00000328   deval= 0.00000425     drho= 0.02318   
+scf: 44  Etot=-19.12839359  dEtot=-0.00000302   deval= 0.00000337     drho= 0.01711   
+scf: 45  Etot=-19.12839561  dEtot=-0.00000203   deval= 0.00000270     drho= 0.01154   
+scf: 46  Etot=-19.12839756  dEtot=-0.00000195   deval= 0.00000214     drho= 0.00859   
+scf: 47  Etot=-19.12839868  dEtot=-0.00000112   deval= 0.00000171     drho= 0.00754   
+scf: 48  Etot=-19.12840002  dEtot=-0.00000133   deval= 0.00000136     drho= 0.00722   
+scf: 49  Etot=-19.12840072  dEtot=-0.00000070   deval= 0.00000110     drho= 0.00673   
+scf: 50  Etot=-19.12840153  dEtot=-0.00000081   deval= 0.00000087     drho= 0.00585   
+scf: 51  Etot=-19.12840201  dEtot=-0.00000048   deval= 0.00000070     drho= 0.00473   
+scf: 52  Etot=-19.12840250  dEtot=-0.00000048   deval= 0.00000055     drho= 0.00349   
+scf: 53  Etot=-19.12840280  dEtot=-0.00000030   deval= 0.00000044     drho= 0.00230   
+scf: 54  Etot=-19.12840311  dEtot=-0.00000032   deval= 0.00000035     drho= 0.00164   
+scf: 55  Etot=-19.12840327  dEtot=-0.00000015   deval= 0.00000028     drho= 0.00145   
+scf: 56  Etot=-19.12840349  dEtot=-0.00000022   deval= 0.00000022     drho= 0.00145   
+scf: 57  Etot=-19.12840358  dEtot=-0.00000009   deval= 0.00000018     drho= 0.00140   
+scf: 58  Etot=-19.12840372  dEtot=-0.00000014   deval= 0.00000014     drho= 0.00124   
+scf: 59  Etot=-19.12840379  dEtot=-0.00000007   deval= 0.00000012     drho= 0.00101   
+scf: 60  Etot=-19.12840387  dEtot=-0.00000008   deval= 0.00000009     drho= 0.00075   
 
 
 
-Start Self Consistent Field Calculation :
+Start Self Consistent Field Calculation : 
 ----------------------------------------------------------------------------------
-scf:  1  Etot=-19.11324692  dEtot=-0.00668282   deval= 0.00004942     drho= 0.14259
-scf:  2  Etot=-19.11500320  dEtot=-0.00175628   deval= 0.00286800     drho= 0.42227
-scf:  3  Etot=-19.11514232  dEtot=-0.00013912   deval= 0.00003592     drho= 0.44061
-scf:  4  Etot=-19.11470417  dEtot= 0.00043815   deval= 0.00018135     drho= 0.36841
-scf:  5  Etot=-19.11411114  dEtot= 0.00059302   deval= 0.00019681     drho= 0.27781
-scf:  6  Etot=-19.11359519  dEtot= 0.00051595   deval= 0.00016363     drho= 0.19782
-scf:  7  Etot=-19.11318229  dEtot= 0.00041291   deval= 0.00011663     drho= 0.13579
-scf:  8  Etot=-19.11289783  dEtot= 0.00028445   deval= 0.00007613     drho= 0.09221
-scf:  9  Etot=-19.11271938  dEtot= 0.00017845   deval= 0.00004398     drho= 0.06447
-scf: 10  Etot=-19.11260543  dEtot= 0.00011396   deval= 0.00002219     drho= 0.04582
-scf: 11  Etot=-19.11254332  dEtot= 0.00006210   deval= 0.00000927     drho= 0.03415
-scf: 12  Etot=-19.11251227  dEtot= 0.00003106   deval= 0.00000362     drho= 0.02571
-scf: 13  Etot=-19.11249795  dEtot= 0.00001432   deval= 0.00000356     drho= 0.01966
-scf: 14  Etot=-19.11249506  dEtot= 0.00000289   deval= 0.00000386     drho= 0.01522
-scf: 15  Etot=-19.11249607  dEtot=-0.00000101   deval= 0.00000411     drho= 0.01199
-scf: 16  Etot=-19.11249967  dEtot=-0.00000360   deval= 0.00000361     drho= 0.00964
-scf: 17  Etot=-19.11250285  dEtot=-0.00000318   deval= 0.00000285     drho= 0.00787
-scf: 18  Etot=-19.11250643  dEtot=-0.00000358   deval= 0.00000209     drho= 0.00642
-scf: 19  Etot=-19.11250859  dEtot=-0.00000216   deval= 0.00000149     drho= 0.00525
-scf: 20  Etot=-19.11251000  dEtot=-0.00000141   deval= 0.00000098     drho= 0.00430
-scf: 21  Etot=-19.11251022  dEtot=-0.00000023   deval= 0.00000062     drho= 0.00354
-scf: 22  Etot=-19.11251040  dEtot=-0.00000018   deval= 0.00000037     drho= 0.00290
-scf: 23  Etot=-19.11251005  dEtot= 0.00000035   deval= 0.00000024     drho= 0.00238
-scf: 24  Etot=-19.11250980  dEtot= 0.00000025   deval= 0.00000016     drho= 0.00195
-scf: 25  Etot=-19.11250941  dEtot= 0.00000039   deval= 0.00000014     drho= 0.00160
-scf: 26  Etot=-19.11250931  dEtot= 0.00000010   deval= 0.00000011     drho= 0.00130
-scf: 27  Etot=-19.11250921  dEtot= 0.00000010   deval= 0.00000011     drho= 0.00106
-scf: 28  Etot=-19.11250931  dEtot=-0.00000010   deval= 0.00000009     drho= 0.00086
+scf:  1  Etot=-19.11459634  dEtot=-0.00753548   deval= 0.00001703     drho= 0.24482   
+scf:  2  Etot=-19.11444332  dEtot= 0.00015302   deval= 0.00265013     drho= 0.25899   
+scf:  3  Etot=-19.11423726  dEtot= 0.00020607   deval= 0.00008682     drho= 0.23469   
+scf:  4  Etot=-19.11396635  dEtot= 0.00027090   deval= 0.00008758     drho= 0.19817   
+scf:  5  Etot=-19.11372833  dEtot= 0.00023803   deval= 0.00007638     drho= 0.15710   
+scf:  6  Etot=-19.11350001  dEtot= 0.00022832   deval= 0.00005853     drho= 0.12034   
+scf:  7  Etot=-19.11335332  dEtot= 0.00014669   deval= 0.00004076     drho= 0.09154   
+scf:  8  Etot=-19.11324595  dEtot= 0.00010737   deval= 0.00002289     drho= 0.06991   
+scf:  9  Etot=-19.11319030  dEtot= 0.00005564   deval= 0.00001102     drho= 0.05397   
+scf: 10  Etot=-19.11315831  dEtot= 0.00003199   deval= 0.00000227     drho= 0.04229   
+scf: 11  Etot=-19.11314845  dEtot= 0.00000986   deval= 0.00000230     drho= 0.03355   
+scf: 12  Etot=-19.11314767  dEtot= 0.00000078   deval= 0.00000485     drho= 0.02702   
+scf: 13  Etot=-19.11315366  dEtot=-0.00000599   deval= 0.00000558     drho= 0.02192   
+scf: 14  Etot=-19.11316136  dEtot=-0.00000770   deval= 0.00000551     drho= 0.01795   
+scf: 15  Etot=-19.11316972  dEtot=-0.00000836   deval= 0.00000489     drho= 0.01476   
+scf: 16  Etot=-19.11317707  dEtot=-0.00000734   deval= 0.00000412     drho= 0.01221   
+scf: 17  Etot=-19.11318334  dEtot=-0.00000627   deval= 0.00000331     drho= 0.01012   
+scf: 18  Etot=-19.11318816  dEtot=-0.00000482   deval= 0.00000260     drho= 0.00840   
+scf: 19  Etot=-19.11319193  dEtot=-0.00000377   deval= 0.00000200     drho= 0.00697   
+scf: 20  Etot=-19.11319468  dEtot=-0.00000275   deval= 0.00000153     drho= 0.00579   
+scf: 21  Etot=-19.11319678  dEtot=-0.00000210   deval= 0.00000117     drho= 0.00480   
+scf: 22  Etot=-19.11319831  dEtot=-0.00000153   deval= 0.00000091     drho= 0.00398   
+scf: 23  Etot=-19.11319950  dEtot=-0.00000119   deval= 0.00000071     drho= 0.00330   
+scf: 24  Etot=-19.11320040  dEtot=-0.00000090   deval= 0.00000056     drho= 0.00273   
+scf: 25  Etot=-19.11320113  dEtot=-0.00000073   deval= 0.00000045     drho= 0.00226   
+scf: 26  Etot=-19.11320171  dEtot=-0.00000057   deval= 0.00000036     drho= 0.00187   
+scf: 27  Etot=-19.11320220  dEtot=-0.00000049   deval= 0.00000030     drho= 0.00155   
+scf: 28  Etot=-19.11320259  dEtot=-0.00000039   deval= 0.00000025     drho= 0.00128   
+scf: 29  Etot=-19.11320293  dEtot=-0.00000034   deval= 0.00000020     drho= 0.00106   
+scf: 30  Etot=-19.11320320  dEtot=-0.00000027   deval= 0.00000017     drho= 0.00088   
+scf: 31  Etot=-19.11320344  dEtot=-0.00000024   deval= 0.00000014     drho= 0.00073   
+scf: 32  Etot=-19.11320362  dEtot=-0.00000019   deval= 0.00000011     drho= 0.00061   
+scf: 33  Etot=-19.11320379  dEtot=-0.00000016   deval= 0.00000009     drho= 0.00050   
 SCF calculation converageed!
 
 
-State and Eigenvalue             :
+State and Eigenvalue             :   
   state num      eigenvalue energy       occupation num
-      1             -1.005255                1.0
-      2             -0.557057                1.0
-      3             -0.376804                1.0
-      4             -0.376804                1.0
-      5             -0.363914                1.0
+      1             -1.005145                1.0
+      2             -0.556715                1.0
+      3             -0.376590                1.0
+      4             -0.376590                1.0
+      5             -0.363487                1.0
 
 
-E_kinectic  =   11.46300607 (Hatree)
-E_xc        =   -4.60333018 (Hatree)
+E_kinectic  =   11.46451910 (Hatree)
+E_xc        =   -4.60467928 (Hatree)
 E_hf        =    0.00000000 (Hatree)
-E_hatree    =   17.18647774 (Hatree)
-E_loc       =  -47.30303695 (Hatree)
-E_nloc      =    2.35335641 (Hatree)
+E_hatree    =   17.18955527 (Hatree)
+E_loc       =  -47.30599222 (Hatree)
+E_nloc      =    2.35237573 (Hatree)
 E_pspcore   =    0.00038296 (Hatree)
 E_NN        =    1.79063465 (Hatree)
-E_total     =  -19.11250931 (Hatree)
+E_total     =  -19.11320379 (Hatree)

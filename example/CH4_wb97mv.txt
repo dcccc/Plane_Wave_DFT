@@ -1,6 +1,6 @@
 e_cut 15
 n_state  0
-xc XC_HYB_MGGA_XC_WB97M_V 
+xc HYB_MGGA_XC_WB97M_V  rvv10
 
 16.0 0.0 0.0
 0.0 16.0 0.0

@@ -67,8 +67,6 @@ In the calculation of ch4 example, we use the defualt simplest xalpha[4] functio
 
 4. As the fixed occupation method used here, and only the gamma point is considered. The scf will not be converged for delocalized systems. But for localized systems, the scf can converge easily
 
-5. The results of r2scan functionl are little different from the results by quantum espresso. At present, the reason is not clear, and have no clue about where bug is.
-
 ## Reference
 
 

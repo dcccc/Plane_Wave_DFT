@@ -190,7 +190,7 @@ if is_need_tau > 0 or is_need_lap > 0 or is_hf or is_hybrid :
     print("Start PBE Self Consistent Field Calculation : ")
     pbe = [pylibxc.LibXCFunctional(i, "unpolarized") for i in ["GGA_X_PBE", "GGA_C_PBE"]]
     eval_final, psi_final, rho_final, E_pw, is_converged = scf(V_loc_r, init_psi_g_3d, init_rho_r, beta_nl, g_vector,
-                                                               input, pbe, rvv10_para = rvv10_para)
+                                                               input, pbe, rvv10_para = [0,0])
     init_psi_g_3d = psi_final
 
 print("\n\n")
