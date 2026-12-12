@@ -81,7 +81,7 @@ class G_vector(object):
             self.op_coul_lr[self.g_vector_mask] = self.op_coul[self.g_vector_mask]
             self.op_coul_lr[0,0,0] = 1.0  # avoid divied by zero
             self.op_coul_lr[self.g_vector_mask]= 4 * np.pi / self.op_coul_lr[self.g_vector_mask]
-            self.op_coul_lr[self.g_vector_mask] = self.op_coul_lr[self.g_vector_mask] *(0.0 - \
+            self.op_coul_lr[self.g_vector_mask] = self.op_coul_lr[self.g_vector_mask] *(0.0 + \
                                                 np.exp(-self.g2_vector[self.g_vector_mask]/(4*beta**2)))
 
             self.op_coul_lr[0,0,0] = 0.0
